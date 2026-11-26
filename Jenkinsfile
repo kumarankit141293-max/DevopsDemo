@@ -1,15 +1,16 @@
 pipeline {
+
     agent any
 
     stages {
 
         stage('Checkout') {
             steps {
-                echo 'Downloading Code'
+                echo 'Code Checkout'
             }
         }
 
-        stage('Build') {
+        stage('Compile') {
             steps {
                 sh 'mvn clean compile'
             }
@@ -23,7 +24,7 @@ pipeline {
 
         stage('Package') {
             steps {
-                sh 'mvn clean package'
+                sh 'mvn package'
             }
         }
     }
